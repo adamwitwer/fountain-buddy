@@ -243,7 +243,7 @@ def test_a_bird_on_a_known_spot_still_posts(tmp_path):
     pipe = Pipeline(
         store, tmp_path, FakeDetector([[NEAR_BRACKET]]), SaysClassifier("Northern Cardinal")
     )
-    assert pipe.process(_frames(1)) is not None
+    assert pipe.process(_frames(1), now=dt.datetime(2026, 10, 19, 18, 40, 2)) is not None
 
 
 def test_a_bird_elsewhere_beats_a_more_confident_spot(tmp_path):
@@ -253,7 +253,7 @@ def test_a_bird_elsewhere_beats_a_more_confident_spot(tmp_path):
     pipe = Pipeline(
         store, tmp_path, FakeDetector([[NEAR_BRACKET, bird]]), SaysClassifier("House Finch")
     )
-    sighting = pipe.process(_frames(1))
+    sighting = pipe.process(_frames(1), now=dt.datetime(2026, 10, 19, 18, 40, 2))
     assert sighting.det_conf == 0.15
 
 
