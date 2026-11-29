@@ -81,17 +81,16 @@ ships, PLAN.md is the source of truth for scope; update it when a decision chang
 - **A new camera is coming** (Adam, 2026-10-29), for sharper images. When it's in:
   `camera-moved`, recheck the detector on the new view, and recheck the 0.97 threshold
   and repeat window, since confidence will shift with image quality.
-- **Offline since 2026-11-19: the Lumus Pro died** (last post 14:10 that day; Adam:
-  dead after resets, "maybe two years old"). A replacement is ordered, due
-  2026-11-30; specs in the camera section. It's not a Reolink, so it needs a second
-  camera backend (RTSP) before it can go live. **The service is suspended**
-  (`launchd/install.sh uninstall`, 2026-11-22 12:25), so the bot is offline too: no
-  `status` reply, no Change taps. The plan (Adam): when the camera arrives, Adam sets it
-  up as a trial, an agent probes it on the LAN (RTSP URL, snapshot, bitrate) and grabs
-  sample frames, and Adam judges sharpness. If it isn't good enough, it goes back.
-  Build the RTSP backend only after it passes. To resume on a camera that's in place:
-  update the `CAMERA_*` settings, run `camera-moved`, then `launchd/install.sh` and
-  watch for the `service: running` line.
+- **Offline 2026-11-19 to 11-29: the Lumus Pro died** (last post 14:10 on 11-19; Adam:
+  dead after resets, "maybe two years old"). The service was suspended 11-22 12:25. The
+  HaLow camera ordered to replace it was returned without a trial (Adam changed his
+  mind); after the refund Adam will shop again, including the 2026-11-16 shortlist.
+- **Back on the RLC-810WA since 2026-11-29 14:49** (Adam restored it, "I missed seeing
+  the birds"). `.env` blocks swapped back (`CAMERA_*` is .249 again, `CAMERA2_*` the dead
+  Lumus; the file before the swap is `data/.env.before-reolink-restore`), `camera-moved`
+  at 14:48:51, `launchd/install.sh`, `service: running` at 14:49:00. First posts: a
+  House Finch guessed Skip 68% at 14:49, then a House Sparrow 86%. View in the camera
+  section.
 
 ## Commands
 
@@ -385,7 +384,14 @@ Learned from v1 and the 2026-10-18 probe:
   arrives: the RTSP URL and login, whether there's a snapshot URL, the stream bitrate
   over HaLow, and whether the lens can be refocused or swapped (see the agent log,
   2026-11-22). 940 nm IR gives greyscale night frames, so the infrared rule should
-  still hold.
+  still hold. **Returned before testing** (Adam, by 2026-11-29).
+- **RLC-810WA back 2026-11-29** (recorded with `camera-moved` at 14:48:51), facing the
+  fence square on, level, fisheye bowing the boards. The tray hangs on a post right of
+  center (~360 px wide at 4K, ~57-66% across, ~52% down), seen slightly from above.
+  Fence boards fill the frame; two bare saplings in front (left edge, and right of the
+  tray), ivy at the bottom. No peanut feeder in view. The fence boards and knots look
+  crisp in the 14:48 frame (overcast afternoon), but a finch on the tray is ~130 px long
+  and soft, like the Lumus far view. Same "Tray Feeder" overlay as before.
 - Frames carry burned-in overlays: date/time top center, a Reolink watermark top left,
   "Tray Feeder" bottom right. The view is fisheye-ish.
 
@@ -414,7 +420,7 @@ is one of: open / adopted / declined / done.
 
 | Date | Input | Status |
 |------|-------|--------|
-| 2026-11-22 | The HaLow camera (ordered after the Lumus died). Good: it fixes reach and power (12 V at the fence, a PoE receiver at the house, no cable run), it's tiny enough to mount right at the tray, it has RTSP, and its IR is invisible 940 nm. Concern: on paper it's the opposite of the 2026-11-16 advice, a wide 2.5 mm/120° lens on a 1/3" 3 MP sensor, so sharpness depends entirely on sitting close. A ~21 cm cardinal spans about 2288 × 0.21 / (3.46 × d) px: ~280 px at 0.5 m, ~140 px at 1 m (the Lumus far view gave ~150 px). Fixed focus at F1.4 has a hyperfocal distance near 1.1 m, so if it's set there, things are sharp from ~0.55 m out and softer closer. So: mount it about 0.5-0.7 m from the tray, with the tray in the middle (120° distorts at the edges). If the lens is a standard M12, it can be refocused to the tray's distance, or swapped for a 4-6 mm M12 lens so the camera can sit further back (check that the IR-cut filter is on the board, not the lens). Set the highest bitrate HaLow will carry, since compression smears fine feathers. Code: a second backend in `camera.py` behind the same `connect`/`burst`/`watch` interface, with frame-difference motion on the sub-stream and bursts from the main stream (best frames by sharpness, since video gives many). The detector gains: 2288 px is downscaled less than 4K was (1.8× vs 3×). Adam: wait, and test the camera first (it can go back), then build the backend. | open |
+| 2026-11-22 | The HaLow camera (ordered after the Lumus died). Good: it fixes reach and power (12 V at the fence, a PoE receiver at the house, no cable run), it's tiny enough to mount right at the tray, it has RTSP, and its IR is invisible 940 nm. Concern: on paper it's the opposite of the 2026-11-16 advice, a wide 2.5 mm/120° lens on a 1/3" 3 MP sensor, so sharpness depends entirely on sitting close. A ~21 cm cardinal spans about 2288 × 0.21 / (3.46 × d) px: ~280 px at 0.5 m, ~140 px at 1 m (the Lumus far view gave ~150 px). Fixed focus at F1.4 has a hyperfocal distance near 1.1 m, so if it's set there, things are sharp from ~0.55 m out and softer closer. So: mount it about 0.5-0.7 m from the tray, with the tray in the middle (120° distorts at the edges). If the lens is a standard M12, it can be refocused to the tray's distance, or swapped for a 4-6 mm M12 lens so the camera can sit further back (check that the IR-cut filter is on the board, not the lens). Set the highest bitrate HaLow will carry, since compression smears fine feathers. Code: a second backend in `camera.py` behind the same `connect`/`burst`/`watch` interface, with frame-difference motion on the sub-stream and bursts from the main stream (best frames by sharpness, since video gives many). The detector gains: 2288 px is downscaled less than 4K was (1.8× vs 3×). Adam: wait, and test the camera first (it can go back), then build the backend. 2026-11-29: returned before testing; back on the RLC-810WA. | declined |
 | 2026-11-16 | Camera requirements, asked by Adam. Networking: local LAN access with no cloud needed, RTSP (required), ONVIF motion events or an HTTP full-res snapshot (nice), wired PoE preferred over Wi-Fi, fixed address. A non-Reolink camera needs a second backend in `camera.py` (RTSP frames, plus ONVIF events or our own motion detection on the sub-stream), so the reolink_aio dependency stops being a constraint. For sharpness, the specs that matter are optical zoom or varifocal (so the camera can sit back where focus is easy and still fill the frame), sensor size (1/1.8" or larger) and shutter control, not 4K. Both Lumus views were soft for different reasons (see the camera section). Adam: power at the fence yes, PoE cable run no for now (maybe later). So: Wi-Fi. Options: a PoE camera behind a PoE injector and a Wi-Fi client bridge at the fence (no cable run to the house), a Wi-Fi camera with optical zoom, or the Pi 5 with the HQ Camera. Shortlist for the bridge option: EmpireTech (Dahua OEM) IPC-T54IR-ZE-S3 turret (1/1.8", 4MP, 2.7-12 mm motorized, IR) for 2-3 m from the tray, or IPC-B54IR-Z4E-S3 bullet (8-32 mm) for 4-6 m. Avoid WizColor/TiOC models (white light at night breaks the infrared rule) and Hikvision 2646G2 (1/3"). Bridge: a GL.iNet travel router in Extender/WDS mode, not Repeater (NAT). Power the camera from 12 V DC if the model takes it, so no injector. | open |
 | 2026-11-07 | Crop the detector to the feeders. YOLO sees the 4K frame at a third of its size, and the patio, house and grill can only cause false alarms. The face-the-fence view puts both feeders in about a third of the width, so a crop gives birds ~2.5-3x the pixels. Built switched off, as a `region` in detector.json tied to the view (a later camera move turns it off), so a box from an old view can't hide birds. Box to come from real detections and a replay, not a guess (Adam agreed). | open |
 | 2026-10-29 | Adam: too many repetitive or obviously right posts; raise the cooldown and auto-approve above ~96%. Agreed, with changes: hold back a repeat of the *same guess* within 5 min rather than every post (several species share the tray), and auto-accept at 0.97 without making it a label. Training on its own guesses would teach the model its mistakes, and the head learns little from crops it already gets right. Spot-check 1 in 10 so accuracy at the top stays measured as retrains shift calibration. Adam chose 5 min, 0.97, publish auto-accepts, spot checks. | done |
