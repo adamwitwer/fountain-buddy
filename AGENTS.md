@@ -392,6 +392,13 @@ Learned from v1 and the 2026-10-18 probe:
   tray), ivy at the bottom. No peanut feeder in view. The fence boards and knots look
   crisp in the 14:48 frame (overcast afternoon), but a finch on the tray is ~130 px long
   and soft, like the Lumus far view. Same "Tray Feeder" overlay as before.
+- **Moved closer 2026-11-30 08:42-08:56** (offline ~08:42-08:44, tray refilled 08:54;
+  recorded with `camera-moved` at 08:56:30). The tray is now ~470 px wide at 4K, ~35-48%
+  across and ~53-65% down, seen from above and to the side. The frame is rolled ~30
+  degrees: the fence top runs diagonally across the top, with sky top left and a bush
+  at right. First bird after the move: a Tufted Titmouse at 08:56:48, ~200 px across
+  (about 1.5× yesterday's finch), motion-blurred but larger. The seed looks crisper. Adam:
+  if this distance works, he'll fix the angle next (another `camera-moved` then).
 - Frames carry burned-in overlays: date/time top center, a Reolink watermark top left,
   "Tray Feeder" bottom right. The view is fisheye-ish.
 
