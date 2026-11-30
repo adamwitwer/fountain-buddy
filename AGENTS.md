@@ -397,8 +397,16 @@ Learned from v1 and the 2026-10-18 probe:
   across and ~53-65% down, seen from above and to the side. The frame is rolled ~30
   degrees: the fence top runs diagonally across the top, with sky top left and a bush
   at right. First bird after the move: a Tufted Titmouse at 08:56:48, ~200 px across
-  (about 1.5× yesterday's finch), motion-blurred but larger. The seed looks crisper. Adam:
-  if this distance works, he'll fix the angle next (another `camera-moved` then).
+  (about 1.5× yesterday's finch), motion-blurred but larger. The seed looks crisper.
+  That rolled view lasted only ~08:56-08:58: by 08:59:07 the roll was fixed (level, tray
+  ~440 px, ~59-71% across, the fence top and sky across the top). Recorded at 08:59:00.
+- **Re-aimed 2026-11-30 ~10:03-10:10** (Adam: "angle improved at 10:10"; recorded at
+  10:10:00). Level, the tray post just left of center, the tray ~480 px wide at 4K
+  (~45-58% across, ~42-47% down), seen side-on, so seed low in the tray hides behind
+  the rim. The sky is nearly out of frame; fence boards fill it, with a sapling right
+  of the tray. First birds: House Sparrows on the rim at 10:12 (~150-190 px, some
+  motion blur, back streaks readable) and one on the sapling at 10:11 (~110×230 px,
+  fairly crisp). Colors look cooler than earlier this morning (auto white balance).
 - Frames carry burned-in overlays: date/time top center, a Reolink watermark top left,
   "Tray Feeder" bottom right. The view is fisheye-ish.
 
